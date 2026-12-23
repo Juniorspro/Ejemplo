@@ -100,11 +100,11 @@ document.querySelectorAll('.c').forEach(b=>b.onclick=async()=>{
   try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
   b.textContent='Copiados';setTimeout(()=>b.textContent='Copiar créditos',2000)});
 document.querySelectorAll('.all').forEach(b=>b.onclick=async()=>{
-  const s=document.querySelector(`[data-s=${b.dataset.l}]`),L=[...b.closest('section').querySelectorAll('.b')];b.disabled=true;let ok=0;
+  const s=document.querySelector(`[data-s=${b.dataset.l}]`),L=[...b.closest('section').querySelectorAll('.b')];b.disabled=true;let ok=0,d=0;
   for(const [i,a] of L.entries()){
     s.textContent=`Bajando ${i+1} de ${L.length}: ${a.closest('li').querySelector('h3').textContent}`;
-    try{const r=await fetch(a.href);if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob());const x=document.createElement('a');x.href=u;x.download=a.download;document.body.append(x);x.click();x.remove();ok++;await wait(1200);setTimeout(()=>URL.revokeObjectURL(u),60000)}catch{a.closest('li').querySelector('p').append(' (no bajó, probá con su botón)')}
+    try{const r=await fetch(a.href);if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob());const x=document.createElement('a');x.href=u;x.download=a.download;document.body.append(x);x.click();x.remove();ok++;await wait(1200);setTimeout(()=>URL.revokeObjectURL(u),60000)}catch{d++;a.click();await wait(3000)}
   }
-  s.textContent=ok===L.length?'Listo, bajaron los 10. Si faltan, permití varias descargas cuando el navegador lo pida.':`Bajaron ${ok} de ${L.length}. Los que faltan tienen su botón.`;b.disabled=false});
+  s.textContent=ok===L.length?'Listo, bajaron los 10. Si faltan, permití varias descargas cuando el navegador lo pida.':'Ya arrancaron las descargas. Fijate en las descargas del navegador: si falta alguno, usá su botón.';b.disabled=false});
 document.addEventListener('play',e=>document.querySelectorAll('video').forEach(v=>v!==e.target&&v.pause()),true);
 }</script></body></html>
